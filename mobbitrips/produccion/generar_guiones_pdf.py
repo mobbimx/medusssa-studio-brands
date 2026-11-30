@@ -37,6 +37,7 @@ S = {
     "cellb": ParagraphStyle("cellb", **{**base, "fontSize": 9, "leading": 11.5, "fontName": "Helvetica-Bold"}),
     "head": ParagraphStyle("head", **{**base, "fontSize": 9, "leading": 11, "fontName": "Helvetica-Bold", "textColor": colors.white}),
     "voz": ParagraphStyle("voz", **{**base, "fontName": "Helvetica-Bold", "fontSize": 17, "leading": 22, "textColor": TINTA}),
+    "vozg": ParagraphStyle("vozg", **{**base, "fontName": "Helvetica-Bold", "fontSize": 19, "leading": 24, "textColor": TINTA}),
     "bullet": ParagraphStyle("bullet", **{**base, "leftIndent": 14, "bulletIndent": 2, "spaceAfter": 2}),
 }
 
@@ -60,7 +61,7 @@ def aplicar_tema(nombre):
         S[k].textColor = TEMA["acento"]
     for k in ("h3", "small"):
         S[k].textColor = TEMA["gris"]
-    for k in ("p", "cell", "cellb", "voz", "bullet"):
+    for k in ("p", "cell", "cellb", "voz", "vozg", "bullet"):
         S[k].textColor = TEMA["texto"]
     S["head"].textColor = TEMA["head_txt"]
 
@@ -75,6 +76,9 @@ class MarcaVideo(Flowable):
         return 0, 0
 
     def draw(self):
+        actual = ACTUAL["video"]
+        if actual and actual[0] == self.v["num"]:
+            return  # mismo video: se conserva la página donde empezó, para contar las hojas
         ACTUAL["video"] = (self.v["num"], self.v["titulo"], self.canv.getPageNumber())
 
 
@@ -86,7 +90,7 @@ def bullets(items):
     return [Paragraph(t, S["bullet"], bulletText="-") for t in items]
 
 
-def tabla(filas, anchos, cabecera=True, zebra=True):
+def tabla(filas, anchos, cabecera=True, zebra=True, pad=5):
     data = []
     for i, fila in enumerate(filas):
         est = "head" if (cabecera and i == 0) else "cell"
@@ -95,7 +99,7 @@ def tabla(filas, anchos, cabecera=True, zebra=True):
     estilo = [
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), pad), ("BOTTOMPADDING", (0, 0), (-1, -1), pad),
         ("LINEBELOW", (0, 0), (-1, -1), 0.4, TEMA["linea"]),
     ]
     if cabecera:
@@ -675,6 +679,61 @@ def pagina_grabacion(v):
     return s
 
 
+
+# ---------------------------------------------------------------- versión simple para imprimir
+# Por video: hoja 1 = lista de tomas + escaleta (para quien dirige) | hoja 2 = letra de corrido (para el actor).
+# Cada video ocupa exactamente 2 páginas (1 hoja a doble cara), así que nunca se mezclan dos videos en una hoja.
+def seccion_tomas(v):
+    filas = [["#", "Lugar", "Qué grabar", "Duración", "Movimiento", "Tomas"]]
+    filas += [list(f) for f in v["tomas"]]
+    return [P("Lista de tomas", "h2"),
+            tabla(filas, [0.4 * inch, 1.5 * inch, 2.15 * inch, 0.75 * inch, 1.5 * inch, 0.7 * inch], pad=3)]
+
+
+def seccion_escaleta(v):
+    filas = [["#", "Tiempo", "Qué se ve", "Qué dice el actor", "Texto en pantalla"]]
+    for n, tiempo, img, voz, txt, _nota in v["escenas"]:
+        filas.append([f"<b>{n}</b>", tiempo, img, f"<b>{voz}</b>", txt])
+    return [Spacer(1, 4), P("Escaleta del guion", "h2"),
+            tabla(filas, [0.3 * inch, 0.7 * inch, 2.0 * inch, 2.0 * inch, 2.0 * inch], pad=3)]
+
+
+def seccion_letra(v):
+    s = [P(f"Video {v['num']}  -  Letra de corrido", "h1"), Spacer(1, 4)]
+    s.append(P("Lo que dice el actor, en orden. Cada línea es una escena; la pausa corta entre líneas es el corte de imagen.", "small"))
+    s.append(Spacer(1, 6))
+    for n, tiempo, _img, voz, _txt, nota in v["escenas"]:
+        s.append(KeepTogether([
+            Paragraph(f"<b>Escena {n}</b>  <font size='9'>({tiempo})</font>", S["h3"]),
+            Paragraph(voz, S["vozg"]),
+            Paragraph(f"<i>Cómo decirlo: {nota}</i>", S["small"]),
+            Spacer(1, 3),
+        ]))
+    return s
+
+
+def construir_simple(salida, videos=None):
+    aplicar_tema("imprimir")
+    videos = videos or VIDEOS
+    doc = BaseDocTemplate(str(salida), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch,
+                          topMargin=0.65 * inch, bottomMargin=0.7 * inch,
+                          title="Mobbitrips - Guiones de video (para imprimir)", author="Mobbitrips")
+    doc.es_video_unico = True
+    doc.paginas_portada = 0
+    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
+    doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPageEnd=pie_y_cabecera)])
+    historia = []
+    ACTUAL["video"] = None
+    for i, v in enumerate(videos):
+        if i:
+            historia.append(PageBreak())
+        historia += [MarcaVideo(v), P(f"Video {v['num']}  -  {v['titulo']}", "h1"), Spacer(1, 2)]
+        historia += seccion_tomas(v) + seccion_escaleta(v)
+        historia += [PageBreak(), MarcaVideo(v)] + seccion_letra(v)
+    doc.build(historia)
+    print("PDF escrito en", salida)
+
+
 def construir(salida=SALIDA, videos=None, tema="color", con_portada=True):
     """Construye un PDF. Cada video empieza en hoja nueva y ocupa 4 páginas (2 hojas impresas a doble cara),
     así que nunca se mezclan dos videos en la misma hoja."""
@@ -697,15 +756,10 @@ def construir(salida=SALIDA, videos=None, tema="color", con_portada=True):
 
 
 def construir_todo():
-    construir()  # versión a color, para pantalla
+    construir()  # versión completa a color, para pantalla
     carpeta = Path(__file__).with_name("para-imprimir")
     carpeta.mkdir(exist_ok=True)
-    construir(carpeta / "guiones-navidad-2026-IMPRIMIR.pdf", tema="imprimir")
-    for v in VIDEOS:
-        slug = "".join(c if c.isalnum() else "-" for c in
-                       v["titulo"].lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u").replace("ñ", "n"))
-        slug = "-".join(t for t in slug.split("-") if t)
-        construir(carpeta / f"video-{v['num']}-{slug}.pdf", videos=[v], tema="imprimir", con_portada=False)
+    construir_simple(carpeta / "guiones-navidad-2026-IMPRIMIR.pdf")
     aplicar_tema("color")
 
 
