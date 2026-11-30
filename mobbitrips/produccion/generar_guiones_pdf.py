@@ -11,7 +11,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
-from reportlab.platypus import (BaseDocTemplate, Frame, KeepTogether, PageBreak,
+from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, KeepTogether, PageBreak,
                                 PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 CORAL = colors.HexColor("#ED6864")
@@ -41,6 +41,43 @@ S = {
 }
 
 
+# ---------------------------------------------------------------- temas (color / impresión)
+TEMA = {"acento": CORAL, "head_bg": CORAL, "head_txt": colors.white, "zebra": True, "banda": True,
+        "linea": colors.HexColor("#E3DED8"), "texto": TINTA, "gris": GRIS}
+ACTUAL = {"video": None}   # video al que pertenece la página que se está dibujando
+
+
+def aplicar_tema(nombre):
+    """'color' para pantalla; 'imprimir' ahorra tinta (fondos blancos, líneas grises)."""
+    if nombre == "imprimir":
+        negro = colors.HexColor("#1F1F1F")
+        TEMA.update(acento=negro, head_bg=colors.HexColor("#DADADA"), head_txt=negro, zebra=False, banda=False,
+                    linea=colors.HexColor("#9A9A9A"), texto=negro, gris=colors.HexColor("#444444"))
+    else:
+        TEMA.update(acento=CORAL, head_bg=CORAL, head_txt=colors.white, zebra=True, banda=True,
+                    linea=colors.HexColor("#E3DED8"), texto=TINTA, gris=GRIS)
+    for k in ("h1", "h2"):
+        S[k].textColor = TEMA["acento"]
+    for k in ("h3", "small"):
+        S[k].textColor = TEMA["gris"]
+    for k in ("p", "cell", "cellb", "voz", "bullet"):
+        S[k].textColor = TEMA["texto"]
+    S["head"].textColor = TEMA["head_txt"]
+
+
+class MarcaVideo(Flowable):
+    """Flowable invisible: indica a qué video pertenece la página en la que cae."""
+    def __init__(self, v):
+        super().__init__()
+        self.v = v
+
+    def wrap(self, aw, ah):
+        return 0, 0
+
+    def draw(self):
+        ACTUAL["video"] = (self.v["num"], self.v["titulo"], self.canv.getPageNumber())
+
+
 def P(txt, st="p"):
     return Paragraph(txt, S[st])
 
@@ -59,11 +96,11 @@ def tabla(filas, anchos, cabecera=True, zebra=True):
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("LINEBELOW", (0, 0), (-1, -1), 0.4, colors.HexColor("#E3DED8")),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.4, TEMA["linea"]),
     ]
     if cabecera:
-        estilo.append(("BACKGROUND", (0, 0), (-1, 0), CORAL))
-    if zebra:
+        estilo.append(("BACKGROUND", (0, 0), (-1, 0), TEMA["head_bg"]))
+    if zebra and TEMA["zebra"]:
         for r in range(1 if cabecera else 0, len(data)):
             if r % 2 == 0:
                 estilo.append(("BACKGROUND", (0, r), (-1, r), CREMA))
@@ -72,17 +109,31 @@ def tabla(filas, anchos, cabecera=True, zebra=True):
 
 
 def pie_y_cabecera(canvas, doc):
+    """Se dibuja al terminar cada página (onPageEnd), cuando ya se sabe a qué video pertenece."""
     canvas.saveState()
     w, h = letter
-    canvas.setFillColor(CORAL)
-    canvas.rect(0, h - 0.32 * inch, w, 0.32 * inch, stroke=0, fill=1)
-    canvas.setFillColor(colors.white)
+    v = ACTUAL["video"] if doc.es_video_unico or doc.page > doc.paginas_portada else None
+    etiqueta = f"VIDEO {v[0]}  -  {v[1]}" if v else "ÍNDICE Y REGLAS"
+    if TEMA["banda"]:
+        canvas.setFillColor(CORAL)
+        canvas.rect(0, h - 0.32 * inch, w, 0.32 * inch, stroke=0, fill=1)
+        canvas.setFillColor(colors.white)
+    else:
+        canvas.setStrokeColor(TEMA["texto"])
+        canvas.setLineWidth(0.8)
+        canvas.line(0.6 * inch, h - 0.42 * inch, w - 0.6 * inch, h - 0.42 * inch)
+        canvas.setFillColor(TEMA["texto"])
     canvas.setFont("Helvetica-Bold", 9)
-    canvas.drawString(0.6 * inch, h - 0.21 * inch, "MOBBITRIPS  |  Guiones de video - Navidad 2026")
+    canvas.drawString(0.6 * inch, h - 0.28 * inch if not TEMA["banda"] else h - 0.21 * inch,
+                      "MOBBITRIPS  |  Guiones de video - Navidad 2026")
+    canvas.drawRightString(w - 0.6 * inch, h - 0.28 * inch if not TEMA["banda"] else h - 0.21 * inch, etiqueta)
     canvas.setFont("Helvetica", 8)
-    canvas.setFillColor(GRIS)
-    canvas.drawString(0.6 * inch, 0.4 * inch, f"Actualizado: {ACTUALIZADO}  |  Documento de trabajo, se va completando video por video")
-    canvas.drawRightString(w - 0.6 * inch, 0.4 * inch, f"Página {doc.page}")
+    canvas.setFillColor(TEMA["gris"])
+    canvas.drawString(0.6 * inch, 0.4 * inch, f"Actualizado: {ACTUALIZADO}")
+    if v:
+        canvas.drawRightString(w - 0.6 * inch, 0.4 * inch, f"Video {v[0]}  |  Hoja {doc.page - v[2] + 1}")
+    else:
+        canvas.drawRightString(w - 0.6 * inch, 0.4 * inch, f"Página {doc.page}")
     canvas.restoreState()
 
 
@@ -556,8 +607,8 @@ def portada():
     return s
 
 
-def pagina_video_ficha(v):
-    s = [PageBreak()]
+def pagina_video_ficha(v, primera=False):
+    s = ([] if primera else [PageBreak()]) + [MarcaVideo(v)]
     s.append(P(f"Video {v['num']}  -  {v['titulo']}", "h1"))
     est = ParagraphStyle("est", parent=S["cellb"], textColor=v["estado_color"], fontSize=11)
     s.append(Paragraph(v["estado"], est))
@@ -624,18 +675,39 @@ def pagina_grabacion(v):
     return s
 
 
-def construir():
-    doc = BaseDocTemplate(str(SALIDA), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch,
+def construir(salida=SALIDA, videos=None, tema="color", con_portada=True):
+    """Construye un PDF. Cada video empieza en hoja nueva y ocupa 4 páginas (2 hojas impresas a doble cara),
+    así que nunca se mezclan dos videos en la misma hoja."""
+    aplicar_tema(tema)
+    videos = videos or VIDEOS
+    doc = BaseDocTemplate(str(salida), pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch,
                           topMargin=0.65 * inch, bottomMargin=0.7 * inch,
                           title="Mobbitrips - Guiones de video Navidad 2026", author="Mobbitrips")
+    doc.es_video_unico = not con_portada
+    doc.paginas_portada = 2 if con_portada else 0
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
-    doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=pie_y_cabecera)])
-    historia = portada()
-    for v in VIDEOS:
-        historia += pagina_video_ficha(v) + pagina_letra(v) + pagina_escaleta(v) + pagina_grabacion(v)
+    doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPageEnd=pie_y_cabecera)])
+    historia = portada() if con_portada else []
+    ACTUAL["video"] = None
+    for i, v in enumerate(videos):
+        historia += (pagina_video_ficha(v, primera=(i == 0 and not con_portada)) + pagina_letra(v)
+                     + pagina_escaleta(v) + pagina_grabacion(v))
     doc.build(historia)
-    print("PDF escrito en", SALIDA)
+    print("PDF escrito en", salida)
+
+
+def construir_todo():
+    construir()  # versión a color, para pantalla
+    carpeta = Path(__file__).with_name("para-imprimir")
+    carpeta.mkdir(exist_ok=True)
+    construir(carpeta / "guiones-navidad-2026-IMPRIMIR.pdf", tema="imprimir")
+    for v in VIDEOS:
+        slug = "".join(c if c.isalnum() else "-" for c in
+                       v["titulo"].lower().replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u").replace("ñ", "n"))
+        slug = "-".join(t for t in slug.split("-") if t)
+        construir(carpeta / f"video-{v['num']}-{slug}.pdf", videos=[v], tema="imprimir", con_portada=False)
+    aplicar_tema("color")
 
 
 if __name__ == "__main__":
-    construir()
+    construir_todo()
