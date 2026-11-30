@@ -22,7 +22,7 @@ TINTA = colors.HexColor("#3D3D3D")
 VERDE = colors.HexColor("#3E9B6B")
 AMBAR = colors.HexColor("#D9922E")
 
-ACTUALIZADO = "27 de noviembre de 2026"
+ACTUALIZADO = "30 de noviembre de 2026"
 SALIDA = Path(__file__).with_name("guiones-navidad-2026.pdf")
 
 # ---------------------------------------------------------------- estilos
@@ -348,6 +348,168 @@ VIDEOS = [
             "despues": "Compartir en historias con enlace a WhatsApp.",
         },
     },
+    {
+        "num": 5,
+        "titulo": "Cómo reservar directo en 3 pasos",
+        "estado": "SELECCIONADO - falta confirmar el gancho y el proceso real",
+        "estado_color": VERDE,
+        "publicar": "Primera quincena de diciembre de 2026",
+        "duracion": "20 segundos",
+        "formato": "Vertical 9:16 (1080 x 1920), con subtítulos",
+        "objetivo": "Mostrar lo fácil que es reservar directo y llevar a la gente a escribir por WhatsApp.",
+        "gancho": "Provisional A: «Reservar con Mobbitrips toma 3 pasos.» (Alternativas: B «¿Quieres tu depa para Navidad? Solo son 3 pasos.» / C «Reserva directo y aprovecha el 30%: así de fácil.»)",
+        "interpretacion": [
+            "Claro, amable y con ritmo parejo. Cada paso lleva un número y una frase corta.",
+            "Dilo como quien explica algo sencillo a un amigo: sin prisa y sin sonar a anuncio.",
+            "Sonríe en el gancho y en el cierre; en los tres pasos, voz tranquila y constante.",
+            "El cierre es una invitación: «Escríbenos hoy».",
+        ],
+        "pronunciacion": [
+            "«Uno, dos, tres»: claros, un paso por frase.",
+            "«30%» se dice «treinta por ciento».",
+            "Si se lee el teléfono en voz alta: «dos, dos, ocho; dos, cinco, dos; cinco, dos, cuatro, cuatro».",
+        ],
+        "escenas": [
+            ("1", "0-3 s", "Teléfono con el chat de WhatsApp abierto.",
+             "Gancho elegido (provisional A): «Reservar con Mobbitrips toma 3 pasos.»",
+             "<b>3 PASOS</b>",
+             "Claro y con sonrisa."),
+            ("2", "3-7 s", "Grabación de pantalla: se escribe el mensaje al 228 252 5244.",
+             "«Uno: escríbenos por WhatsApp.»",
+             "<b>1</b>  Escríbenos por WhatsApp",
+             "Firme y tranquilo."),
+            ("3", "7-11 s", "Tomas rápidas de dos o tres depas (las mismas del Video 2).",
+             "«Dos: elige tu depa y tus fechas.»",
+             "<b>2</b>  Elige tu depa y tus fechas",
+             "Mismo ritmo que el paso 1."),
+            ("4", "11-15 s", "Mano que recibe en el celular el mensaje de confirmación (chat de prueba).",
+             "«Tres: confirma y disfruta tu Navidad.»",
+             "<b>3</b>  Confirma y disfruta",
+             "Con sonrisa; es el paso que cierra."),
+            ("5", "15-20 s", "Logo sobre la mejor toma de un depa.",
+             "«Con 30% de descuento, todo diciembre y enero. Escríbenos hoy.»",
+             "<b>30%</b>  |  WhatsApp 228 252 5244<br/>mobbitrips.com",
+             "Cálido. Baja un poco el tono al terminar."),
+        ],
+        "tomas": [
+            ("1", "Chat de prueba", "Grabación de pantalla: escribir el mensaje al 228 252 5244 y recibir respuesta.", "6-8 s", "Pantalla fija", "2"),
+            ("2", "Celular en mano", "Mano con el teléfono, abriendo el chat.", "4 s", "Fija", "2"),
+            ("3", "Depas", "Dos o tres tomas rápidas (se pueden reutilizar las del Video 2).", "2-3 s c/u", "Avance lento", "1-2"),
+            ("4", "Confirmación", "Mano que recibe el mensaje de confirmación (chat de prueba).", "4 s", "Fija", "2"),
+            ("5", "Cierre", "Mejor toma de un depa, para poner el logo.", "5 s", "Avance lento", "2"),
+            ("6", "Voz (voz en off)", "Letra completa, leída 3 veces con calma.", "-", "En un cuarto sin eco", "3"),
+        ],
+        "requiere": [
+            "<b>Un chat de prueba</b> con un mensaje, respuesta y confirmación de ejemplo. Nunca usar chats de huéspedes reales ni mostrar sus datos.",
+            "<b>Confirmar que los 3 pasos son el proceso real</b> (escribir, elegir depa y fechas, confirmar). No se mencionan pagos ni anticipos.",
+            "Celular en vertical, 4K a 30 cuadros. Brillo de pantalla alto y notificaciones apagadas al grabar.",
+            "Pantalla del teléfono limpia: sin otras apps ni contactos a la vista.",
+            "Para los depas, usar las mismas tomas del Video 2.",
+            "<b>Por definir:</b> si el actor habla a cámara o solo es voz en off. La letra es la misma.",
+        ],
+        "edicion": [
+            "La pantalla del celular ocupa casi todo el cuadro; los números 1, 2 y 3 aparecen grandes, en coral.",
+            "Cortes secos y rápidos, un paso cada 4 segundos.",
+            "Texto en coral #ED6864 y blanco, tipografía Comfortaa en los títulos. Subtítulos siempre puestos.",
+            "Música baja durante la voz y sube un poco en el cierre.",
+        ],
+        "publicacion": {
+            "caption": "Reservar con Mobbitrips toma 3 pasos. Escríbenos por WhatsApp 228 252 5244, elige tu depa y tus fechas, "
+                       "y confirma. 30% de descuento todo diciembre y enero, reservando directo.",
+            "hashtags": "#Xalapa  #Veracruz  #NavidadEnXalapa  #RentaVacacional",
+            "portada": "«Reserva en 3 pasos» (ya existe el diseño «Cómo reservar» en Canva).",
+            "despues": "Compartir en historias con enlace a WhatsApp.",
+        },
+    },
+    {
+        "num": 6,
+        "titulo": "Preguntas frecuentes rumbo al 30%",
+        "estado": "SELECCIONADO - falta confirmar el gancho",
+        "estado_color": VERDE,
+        "publicar": "Primera quincena de diciembre de 2026",
+        "duracion": "35 segundos",
+        "formato": "Vertical 9:16 (1080 x 1920), con subtítulos",
+        "objetivo": "Responder las dudas más comunes y llevar al espectador, pregunta por pregunta, hasta el descuento de Navidad.",
+        "gancho": "Provisional A: «Lo que más nos preguntan antes de reservar en Navidad.» (Alternativas: B «¿Tienes dudas para reservar en Navidad? Aquí van.» / C «Cinco preguntas, una buena noticia: 30% de descuento.»)",
+        "interpretacion": [
+            "Responde como a un amigo que te pregunta: con calma, claridad y buena onda.",
+            "Cada respuesta es corta y directa. Las preguntas aparecen escritas en pantalla.",
+            "La respuesta «Sí: 30% de descuento» es el momento central: dila con la sonrisa más grande.",
+            "En este video el actor sale a cámara.",
+        ],
+        "pronunciacion": [
+            "«30%» se dice «treinta por ciento». $442: «cuatrocientos cuarenta y dos».",
+            "Si se lee el teléfono en voz alta: «dos, dos, ocho; dos, cinco, dos; cinco, dos, cuatro, cuatro».",
+            "«Desde $442 la noche»: «desde cuatrocientos cuarenta y dos pesos la noche».",
+        ],
+        "escenas": [
+            ("1", "0-3 s", "Actor a cámara, con un depa ordenado de fondo.",
+             "Gancho elegido (provisional A): «Lo que más nos preguntan antes de reservar en Navidad.»",
+             "<b>PREGUNTAS FRECUENTES</b>",
+             "Amable y claro, con sonrisa."),
+            ("2", "3-8 s", "Mismo fondo, primer plano.",
+             "«Directo por WhatsApp, al 228 252 5244.»",
+             "<b>¿Cómo reservo?</b>",
+             "Tranquilo y seguro."),
+            ("3", "8-14 s", "Cambio de plano (corte seco).",
+             "«Sí: 30% de descuento.»",
+             "<b>¿Hay descuento en Navidad?</b>",
+             "El momento central: sonrisa grande."),
+            ("4", "14-20 s", "Cambio de plano.",
+             "«Todo diciembre y enero.»",
+             "<b>¿Hasta cuándo?</b>",
+             "Cálido y claro."),
+            ("5", "20-27 s", "Tomas de depas con precio (las del Video 2).",
+             "«Desde $442 la noche.»",
+             "<b>¿Cuánto cuesta una noche con descuento?</b><br/>Desde <b>$442</b>",
+             "Resalta el precio. Sin prisa."),
+            ("6", "27-32 s", "Actor a cámara, plano diferente.",
+             "«Reservando directo: el descuento aplica por reserva directa.»",
+             "<b>¿Cómo lo aprovecho?</b>",
+             "Explicativo y amable."),
+            ("7", "32-35 s", "Logo sobre la mejor toma.",
+             "«Escríbenos y apartamos tu fecha.»",
+             "<b>WhatsApp 228 252 5244</b><br/>mobbitrips.com",
+             "Cierra con calidez; invitación."),
+        ],
+        "tomas": [
+            ("1", "Actor a cámara", "Cinco posiciones o planos distintos, con la misma luz y la misma ropa.", "5-6 s c/u", "Cámara fija, un plano cada vez", "2 por plano"),
+            ("2", "Depas con precio", "Dos o tres tomas (las mismas del Video 2).", "2-3 s c/u", "Avance lento", "1-2"),
+            ("3", "Cierre", "Mejor toma de un depa, para poner el logo.", "5 s", "Avance lento", "2"),
+            ("4", "Voz", "Letra completa, leída 3 veces con calma, por si hay que regrabar.", "-", "En un cuarto sin eco", "3"),
+        ],
+        "requiere": [
+            "<b>Actor a cámara</b>, con ropa lisa en tonos neutros o coral, sin logos grandes.",
+            "Un depa ordenado como fondo, con luz natural de mañana. Mismo lugar y misma luz en los cinco planos.",
+            "Grabar los cinco planos <b>seguidos</b>, para que la luz y la ropa coincidan.",
+            "Solo se responde lo confirmado. No se habla de mascotas, capacidades ni pagos.",
+            "Celular o cámara en vertical, 4K a 30 cuadros, con tripié.",
+            "El descuento se menciona siempre como «por reserva directa».",
+        ],
+        "edicion": [
+            "Cada pregunta aparece arriba, grande, en coral sobre fondo blanco semitransparente; la respuesta va en subtítulos.",
+            "Corte seco de plano en cada pregunta (jump cut); mantiene el ritmo ágil.",
+            "Zoom suave sobre «30%» al responder la pregunta del descuento.",
+            "Texto en coral #ED6864 y blanco, tipografía Comfortaa en los títulos. Subtítulos siempre puestos.",
+        ],
+        "publicacion": {
+            "caption": "Lo que más nos preguntan antes de reservar en Navidad. ¿Hay descuento? Sí: 30% todo diciembre y enero, "
+                       "reservando directo. Escríbenos por WhatsApp 228 252 5244.",
+            "hashtags": "#Xalapa  #Veracruz  #NavidadEnXalapa  #RentaVacacional",
+            "portada": "«Preguntas frecuentes» con el 30% grande (por generar).",
+            "despues": "Fijar un comentario con el resumen: «30% de descuento, todo diciembre y enero, por reserva directa».",
+        },
+    },
+]
+
+CALENDARIO = [
+    ["Cuándo", "Video", "Nota"],
+    ["1 de diciembre", "1 - Hoy empieza el 30%", "Arranque de la promo."],
+    ["2 al 7 de diciembre", "2 - Todos los depas y sus precios", "Precios a la vista."],
+    ["8 al 15 de diciembre", "5 - Cómo reservar en 3 pasos<br/>6 - Preguntas frecuentes rumbo al 30%", "Quitan dudas y empujan a escribir."],
+    ["Antes del 24 de diciembre", "3 - Lo que encuentras al llegar", "Emoción y marca."],
+    ["Por definir", "7 - Así preparamos tu depa<br/>8 - Un día en Xalapa", "En revisión."],
+    ["En pausa", "4 - Rifa de 3 noches", "No publicar hasta resolver lo legal."],
 ]
 
 PENDIENTES = [
@@ -356,6 +518,10 @@ PENDIENTES = [
     ["2", "Todos los depas y sus precios", "<font color='#3E9B6B'><b>SELECCIONADO - listo para grabar</b></font>", "Grabar los 10 depas con la misma toma."],
     ["3", "Lo que encuentras al llegar", "<font color='#3E9B6B'><b>SELECCIONADO - falta elegir depa</b></font>", "Elegir el depa protagonista y confirmar qué tiene."],
     ["4", "Rifa de 3 noches", "<font color='#ED6864'><b>EN PAUSA - no publicar</b></font>", "Falta permiso legal, reglas escritas y costo aprobado."],
+    ["5", "Cómo reservar directo en 3 pasos", "<font color='#3E9B6B'><b>SELECCIONADO - falta gancho</b></font>", "Confirmar gancho y que los 3 pasos son el proceso real."],
+    ["6", "Preguntas frecuentes rumbo al 30%", "<font color='#3E9B6B'><b>SELECCIONADO - falta gancho</b></font>", "Confirmar gancho; el actor sale a cámara."],
+    ["7", "Así preparamos tu depa", "<font color='#D9922E'><b>EN REVISIÓN</b></font>", "Falta la lista real de cómo se prepara un depa."],
+    ["8", "Un día en Xalapa", "<font color='#D9922E'><b>EN REVISIÓN</b></font>", "Confirmar lugares y permisos de grabación."],
 ]
 
 
@@ -374,7 +540,7 @@ def portada():
     s.append(Spacer(1, 10))
     s.append(P("Estado de los videos", "h2"))
     s.append(tabla(PENDIENTES, [0.3 * inch, 1.9 * inch, 2.3 * inch, 2.5 * inch]))
-    s.append(Spacer(1, 10))
+    s.append(PageBreak())
     s.append(P("Reglas para todos los videos", "h2"))
     s += bullets([
         "Vertical 9:16, con subtítulos siempre puestos (mucha gente lo ve sin sonido).",
@@ -383,6 +549,10 @@ def portada():
         "Solo mostrar y decir lo que realmente hay en cada depa. No mencionar mascotas, número de camas, capacidades ni amenidades sin confirmarlas.",
         "Frase de marca: «Descansa, vive y sueña como si estuvieras en casa».",
     ])
+    s.append(Spacer(1, 10))
+    s.append(P("Calendario de publicación sugerido", "h2"))
+    s.append(tabla(CALENDARIO, [1.5 * inch, 2.6 * inch, 2.9 * inch]))
+    s.append(P("Las fechas son una sugerencia; se ajustan según el avance de las grabaciones.", "small"))
     return s
 
 
