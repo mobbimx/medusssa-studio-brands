@@ -401,5 +401,9 @@ def construir(salida=SALIDA, reels=None):
     print("PDF escrito en", salida)
 
 
+ELEGIDOS = (1, 2, 10)  # los que Peachy aprobó (3-dic-2026)
+
 if __name__ == "__main__":
     construir()
+    construir(SALIDA.with_name("reels-peachy-ELEGIDOS-1-2-10-IMPRIMIR.pdf"),
+              [r for r in REELS if r["num"] in ELEGIDOS])

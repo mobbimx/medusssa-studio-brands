@@ -16,7 +16,8 @@ Actualizado: 3 de diciembre de 2026. Formato vertical 9:16. Voz: juguetona, cerc
 | 9 | Uñas para tu cena de Navidad | 30 s | Portafolio (pide comentarios) |
 | 10 | Así preparamos tu estación | 26 s | Detrás de cámaras |
 
-Los reels 3 a 10 son propuesta: Peachy debe aprobarlos antes de grabar.
+**Elegidos para grabar (3-dic-2026): reels 1, 2 y 10.** PDF para imprimir solo con ellos: `produccion/reels-peachy-ELEGIDOS-1-2-10-IMPRIMIR.pdf`.
+Los reels 3 a 9 quedan en reserva (siguen en el PDF completo), no se graban salvo que se aprueben.
 
 ## Falta información para escribir el guion
 - **Responde comentarios.** Necesita 5 preguntas reales de clientas (DM, comentarios o WhatsApp). Formato: cada pregunta aparece en pantalla y la nail artist responde en 5 a 7 segundos.
@@ -41,3 +42,19 @@ Los reels 3 a 10 son propuesta: Peachy debe aprobarlos antes de grabar.
 - Que la nail artist valide los 5 consejos del reel 1.
 - Reel 10: cómo limpian la mesa y preparan las herramientas (se marcó en el guion).
 - Reel 8: confirmar que el orden de la cita es el real.
+
+## 10 ideas nuevas (3-dic-2026)
+Salen de guías públicas de marketing para salones de uñas (formatos que dicen que funcionan: tutoriales cortos que se guardan, ASMR, antes y después, «conoce a tu nail artist», POV, retos de «elige mi color»). **No se revisó el Instagram de Peachy** (no hubo acceso a la computadora), así que son ideas por probar, no datos propios. Después de publicar 3 o 4, comparar en Insights cuáles tuvieron más guardados y compartidos.
+
+| # | Idea | Qué es | Por qué se guarda o se comparte |
+|---|------|--------|--------------------------------|
+| 11 | **ASMR de manicura** | Limado, cutícula y aplicación con sonido real, sin voz, 20 s | Se ve completo y relaja |
+| 12 | **Elige mi color** | Se muestran 3 colores, votan en comentarios, y en el siguiente reel se hace el ganador | Genera comentarios y regreso a la cuenta |
+| 13 | **Conoce a tu nail artist** | 5 datos rápidos: cuánto lleva, su diseño favorito, lo que más le piden | Pone cara a la marca |
+| 14 | **POV: tipos de clienta** | Situaciones divertidas y con cariño (la que trae 12 capturas, la que dice «lo que tú quieras») | Se comparte con la amiga que «es así» |
+| 15 | **3 mitos de uñas** | La nail artist desmiente 3 mitos en 30 s (que ella los valide) | Se guarda como consejo |
+| 16 | **Antes y después** | Uña dañada o retiro cuidadoso, con permiso de la clienta | Es el formato clásico del nicho |
+| 17 | **Qué incluye cada servicio y cuánto cuesta** | Softgel, polygel y manicura rusa con precio (confirmar que siguen vigentes) | Quita la duda de «cuánto cuesta» y manda a WhatsApp |
+| 18 | **Softgel, polygel o manicura rusa: cuál te conviene** | Comparación en 30 s según tu uña y tu estilo de vida | Se guarda para decidir después |
+| 19 | **Señales de que ya toca tu retoque** | 4 señales (se levanta, crece la raya, cutícula seca...) y agenda | Se guarda y se comparte |
+| 20 | **Cómo pedir tu diseño por WhatsApp** | Qué mandar: referencias, forma, largo, fecha | Facilita agendar y reduce mensajes de ida y vuelta |
