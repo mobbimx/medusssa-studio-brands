@@ -68,11 +68,11 @@ Mismo origen que la primera tanda: formatos de guías públicas, sin datos del I
 | 22 | **Cuida tus uñas mientras cocinas la cena** | 3 consejos para diciembre: guantes, no abrir latas con la uña, hidratar después | Útil justo en temporada, se guarda |
 | 23 | **Almendra, cuadrada u ovalada** | Qué forma va con cada tipo de dedo (la nail artist lo valida) | Se guarda para decidir antes de la cita |
 | 24 | **Tu referencia vs. nuestro resultado** | La clienta trae una foto de referencia y se muestran las dos lado a lado (con permiso) | Da confianza y se comparte |
-| 25 | **Trae a tu amiga** | Cita en dobles. Se conecta con la tarjeta: traer a una clienta da 2 sellos | Se manda a la amiga con quien irías |
+| 25 | **Trae a tu amiga** | Cita en dobles. Traes a una clienta y ganas 2 sellos en la tarjeta, y **tu servicio tiene 15% de descuento** | Se manda a la amiga con quien irías |
 | 26 | **Los 3 diseños más pedidos del mes** | Peachy dice cuáles son (dato real, no inventado) y se muestran | Genera ideas y comentarios |
 | 27 | **Un día en Peachy** | De la apertura al último retoque, en 30 s | Detrás de cámaras, humaniza la marca |
 | 28 | **Diseños para uñas cortas** | 3 diseños que lucen con uña corta | Atrae a quien cree que no se puede |
 | 29 | **Tu kit mínimo en casa** | 3 productos de cuidado diario (la nail artist los elige) | Se guarda como lista |
 | 30 | **Uñas de Año Nuevo** | 3 looks para la noche del 31 | Seguirá vigente hasta fin de año |
 
-Datos que faltan: ideas 25 (sellos confirmados), 26 (diseños reales del mes) y 17 (precios vigentes).
+Datos que faltan: idea 25 (sellos confirmados, y si el 15% de quien trae se junta con otras promos o aplica también a la amiga), 26 (diseños reales del mes) y 17 (precios vigentes).
