@@ -58,3 +58,21 @@ Salen de guías públicas de marketing para salones de uñas (formatos que dicen
 | 18 | **Softgel, polygel o manicura rusa: cuál te conviene** | Comparación en 30 s según tu uña y tu estilo de vida | Se guarda para decidir después |
 | 19 | **Señales de que ya toca tu retoque** | 4 señales (se levanta, crece la raya, cutícula seca...) y agenda | Se guarda y se comparte |
 | 20 | **Cómo pedir tu diseño por WhatsApp** | Qué mandar: referencias, forma, largo, fecha | Facilita agendar y reduce mensajes de ida y vuelta |
+
+## 10 ideas más (3-dic-2026, segunda tanda)
+Mismo origen que la primera tanda: formatos de guías públicas, sin datos del Instagram de Peachy. Ideas 11 a 20 más arriba.
+
+| # | Idea | Qué es | Por qué se guarda o se comparte |
+|---|------|--------|--------------------------------|
+| 21 | **Uñas para cada outfit** | 3 outfits (casual, trabajo, salida) y el diseño que combina con cada uno | Se guarda para elegir la próxima cita |
+| 22 | **Cuida tus uñas mientras cocinas la cena** | 3 consejos para diciembre: guantes, no abrir latas con la uña, hidratar después | Útil justo en temporada, se guarda |
+| 23 | **Almendra, cuadrada u ovalada** | Qué forma va con cada tipo de dedo (la nail artist lo valida) | Se guarda para decidir antes de la cita |
+| 24 | **Tu referencia vs. nuestro resultado** | La clienta trae una foto de referencia y se muestran las dos lado a lado (con permiso) | Da confianza y se comparte |
+| 25 | **Trae a tu amiga** | Cita en dobles. Se conecta con la tarjeta: traer a una clienta da 2 sellos | Se manda a la amiga con quien irías |
+| 26 | **Los 3 diseños más pedidos del mes** | Peachy dice cuáles son (dato real, no inventado) y se muestran | Genera ideas y comentarios |
+| 27 | **Un día en Peachy** | De la apertura al último retoque, en 30 s | Detrás de cámaras, humaniza la marca |
+| 28 | **Diseños para uñas cortas** | 3 diseños que lucen con uña corta | Atrae a quien cree que no se puede |
+| 29 | **Tu kit mínimo en casa** | 3 productos de cuidado diario (la nail artist los elige) | Se guarda como lista |
+| 30 | **Uñas de Año Nuevo** | 3 looks para la noche del 31 | Seguirá vigente hasta fin de año |
+
+Datos que faltan: ideas 25 (sellos confirmados), 26 (diseños reales del mes) y 17 (precios vigentes).
